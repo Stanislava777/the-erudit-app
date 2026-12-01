@@ -1,7 +1,10 @@
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Star } from "lucide-react";
+import { Suspense } from "react";
 import { HomeHeader } from "@/components/home/home-header";
 import { HomeLibrary } from "@/components/home/home-library";
+import { Button } from "@/components/ui/button";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = {
@@ -11,10 +14,26 @@ export const metadata: Metadata = {
 
 const skyline = [[0, 104, 73], [73, 69, 59], [132, 39, 40], [172, 5, 58], [230, 58, 90], [320, 93, 50], [474, 127, 28], [502, 108, 85], [587, 79, 79], [666, 40, 49], [715, 5, 62], [777, 98, 51], [828, 60, 38], [866, 20, 98]];
 
+function HomeAuthControls() {
+  return <Suspense fallback={<span className="size-11" aria-hidden="true"/>}>
+    <Show when="signed-out">
+      <SignInButton>
+        <Button variant="text" className="px-2 sm:px-4">Sign in</Button>
+      </SignInButton>
+      <SignUpButton>
+        <Button className="px-2 sm:px-4">Sign up</Button>
+      </SignUpButton>
+    </Show>
+    <Show when="signed-in">
+      <UserButton appearance={{ elements: { avatarBox: "size-11 sm:size-[54px]" } }}/>
+    </Show>
+  </Suspense>;
+}
+
 export default function Home() {
   return <div className={styles.canvas}>
     <div className={styles.frame}>
-      <HomeHeader/>
+      <HomeHeader authControls={<HomeAuthControls/>}/>
       <main>
         <HomeLibrary/>
       </main>

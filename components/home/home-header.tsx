@@ -1,17 +1,15 @@
 "use client";
 
 import { Bell } from "lucide-react";
-import Image from "next/image";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Navbar } from "@/components/ui/navigation";
 
 const notices = {
   learning: "My Learning is not available in this preview.",
   notifications: "No notifications in this preview.",
-  profile: "This is a preview profile.",
 } as const;
 
-export function HomeHeader() {
+export function HomeHeader({ authControls }: { authControls: ReactNode }) {
   const [open, setOpen] = useState<keyof typeof notices | null>(null);
   const toggle = (item: keyof typeof notices) => setOpen(previous => previous === item ? null : item);
 
@@ -27,9 +25,7 @@ export function HomeHeader() {
         }
         actions={<>
           <button type="button" className="grid size-11 cursor-pointer place-items-center rounded-full text-zinc-800 hover:bg-neutral-100" aria-label="Notifications" aria-expanded={open === "notifications"} aria-controls="home-header-notice" onClick={() => toggle("notifications")}><Bell size={24} strokeWidth={1.6} aria-hidden="true"/></button>
-          <button type="button" className="size-11 cursor-pointer overflow-hidden rounded-full sm:size-[54px]" aria-label="Profile" aria-expanded={open === "profile"} aria-controls="home-header-notice" onClick={() => toggle("profile")}>
-            <Image src="/vertex-home-avatar.png" width={54} height={54} alt="" loading="eager"/>
-          </button>
+          {authControls}
         </>}
       />
       <div id="home-header-notice" role="status" className={open ? "absolute top-full right-4 mt-2 max-w-[calc(100%-2rem)] rounded-md border border-neutral-200 bg-white px-4 py-3 text-neutral-800 shadow-md sm:right-8" : "sr-only"}>{open ? notices[open] : ""}</div>

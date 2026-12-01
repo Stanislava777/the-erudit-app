@@ -7,17 +7,20 @@ import { Button } from "./button";
 
 type NavLink = { href: string; label: string };
 
-export function Navbar({ links, currentHref, actions }: { links: NavLink[]; currentHref?: string; actions?: ReactNode }) {
-  return <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3">
-    <Link href="/" className="inline-flex items-center gap-2 font-display text-heading-2 text-pomona" aria-label="Vertex home">
-      <Image src="/vertex.svg" alt="" width={28} height={28} loading="eager"/>Vertex
+export function Navbar({ links, currentHref, actions, navigationEnd, variant = "panel" }: { links: NavLink[]; currentHref?: string; actions?: ReactNode; navigationEnd?: ReactNode; variant?: "panel" | "site" }) {
+  const site = variant === "site";
+  return <header className={cn("flex flex-wrap items-center gap-y-2", site
+    ? "min-h-24 gap-x-6 border-b border-neutral-200 px-[4%] py-3 text-neutral-950 sm:gap-x-14"
+    : "justify-between gap-x-6 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3")}>
+    <Link href="/" className={cn("inline-flex min-h-11 items-center gap-2", site ? "text-2xl font-bold tracking-tight" : "font-display text-heading-2 text-pomona")} aria-label="Vertex home">
+      <Image src="/vertex.svg" alt="" width={site ? 35 : 28} height={site ? 35 : 28} loading="eager"/>Vertex
     </Link>
     <nav aria-label="Primary navigation" className="order-last w-full sm:order-none sm:w-auto">
-      <ul className="flex flex-wrap gap-x-4">{links.map(({ href, label }) => <li key={href}>
+      <ul className={cn("flex flex-wrap items-center", site ? "gap-x-8 sm:gap-x-10" : "gap-x-4")}>{links.map(({ href, label }) => <li key={href}>
         <Link href={href} aria-current={href === currentHref ? "page" : undefined} className={cn("inline-flex min-h-11 items-center border-b-2 border-transparent font-medium hover:text-primary-700", href === currentHref && "border-primary-500 text-primary-700")}>{label}</Link>
-      </li>)}</ul>
+      </li>)}{navigationEnd}</ul>
     </nav>
-    {actions && <div className="flex gap-2">{actions}</div>}
+    {actions && <div className={cn("flex items-center gap-2", site && "ml-auto sm:gap-3")}>{actions}</div>}
   </header>;
 }
 

@@ -32,6 +32,8 @@
   ],
   "exclude": [
     "node_modules",
-    "agent/skills/create-agent-with-sanity-context/references/ecommerce"
+    "agent/skills/create-agent-with-sanity-context/references/ecommerce",
+    "app/page 2.tsx",
+    ".next/**/types/**/* 2.ts"
   ]
 }

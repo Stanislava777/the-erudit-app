@@ -1,0 +1,8 @@
+# Fix the Clerk homepage runtime error
+
+- Goal: eliminate the browser-only Clerk context error on `/` without changing the selected Clerk application or making the catalog private.
+- Reviewed the Clerk setup and Next.js patterns skills, the installed Next.js Cache Components guide, `app/layout.tsx`, `app/page.tsx`, `components/home/home-header.tsx`, and the installed SDK package layout. Reproduced the exact `SignInButton` provider error using installed Chrome via Playwright. TypeScript currently resolves one installed Clerk React package.
+- First test whether restarting the current project's dev server clears a stale development module graph: the server was already running when the SDK and keys were installed. Only restart the listener if it belongs to this project. If the error reproduces on a clean server, colocate the homepage Clerk consumers in a client component underneath the existing provider, keeping the server page independent of Clerk UI. Use the existing auth routes and Caching configuration.
+- Expected source changes if needed: `app/page.tsx`, `components/home/home-header.tsx`, and possibly the root Clerk provider boundary in `app/layout.tsx` if diagnostics require it. Never read or edit keys or change authentication settings. Do not create a test user.
+- Acceptance: in a fresh Chrome context, `/` renders the catalog and both auth controls with no page error; clicking each opens its correct form. Run lint, TypeScript, and a production build if source changes. Leave a working dev server running.
+- Manual test: open `http://localhost:3000/` in a private window, click **Sign in**, navigate back, then click **Sign up**. Confirm that both forms load and no Next.js error overlay appears.

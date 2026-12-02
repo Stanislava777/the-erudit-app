@@ -48,6 +48,14 @@ Web Server Components can import `getCatalog`, `getPopularCourses`, `getCategori
 
 The home catalog reads published courses from Sanity on the server. It shows the authored cover and module count, and shows total duration only when all referenced lessons have a published duration. The homepage search filters the displayed catalog by title, summary, or level; it does not search lesson videos. If the dataset has no published courses, the catalog shows an empty state instead of sample cards.
 
+To generate, verify, or explicitly import the sample catalog, see [`scripts/seed/README.md`](scripts/seed/README.md).
+
+### Lesson and video search
+
+Submit a topic from the homepage or open `/search?q=validation`. Search uses published lessons and indexed video moments from the private Sanity dataset. For a chapter link, search `props` and choose the React result **Watch from 50:44**. The browser only receives the result cards, not the Sanity token or transcript index.
+
+The base search works with the existing Sanity Viewer token. Optional Context/OpenAI query expansion is described in [`sanity/search-context.md`](sanity/search-context.md). See the [seed guide](scripts/seed/README.md#index-youtube-moments-offline) for chapter and authorized caption ingestion. Run `npm run search:test` for the focused checks.
+
 These readers cache published responses on the Next.js server. Reads become eligible for time-based revalidation after 60 seconds and carry `vertex:content` plus relevant type tags (`vertex:course`, `vertex:lesson`, `vertex:instructor`, `vertex:category`). No webhook or browser-side Sanity read is configured.
 
 For a confirmed deployment target, sign in with `npm exec -w studio -- sanity login`, run `npm run deploy -w studio` to deploy the Studio application, then run `npm exec -w studio -- sanity schemas deploy`. Set the Studio deployment and web runtime variables in their respective environments.

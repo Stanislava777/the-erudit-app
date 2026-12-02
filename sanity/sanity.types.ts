@@ -15,6 +15,28 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type Video = {
+  _id: string;
+  _type: "video";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  providerId: string;
+  url: string;
+  chapters?: Array<{
+    startSeconds: number;
+    label: string;
+    _type: "chapter";
+    _key: string;
+  }>;
+  chunks?: Array<{
+    startSeconds: number;
+    text: string;
+    _type: "chunk";
+    _key: string;
+  }>;
+};
+
 export type BlockContent = Array<{
   children?: Array<{
     marks?: Array<string>;
@@ -304,6 +326,7 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | Video
   | BlockContent
   | Resource
   | LearningOutcome

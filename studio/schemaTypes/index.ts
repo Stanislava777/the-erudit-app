@@ -5,6 +5,7 @@ import { learningOutcome } from "./learningOutcome";
 import { lesson } from "./lesson";
 import { courseModule } from "./module";
 import { resource } from "./resource";
+import { video } from "./video";
 
 export const schemaTypes = [
   course,
@@ -15,5 +16,6 @@ export const schemaTypes = [
   learningOutcome,
   resource,
   blockContent,
+  video,
 ];
 import { blockContent } from "./blockContent";

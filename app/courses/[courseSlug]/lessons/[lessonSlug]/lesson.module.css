@@ -1,0 +1,34 @@
+.main{display:grid;grid-template-columns:minmax(190px,26%) minmax(0,1fr);max-width:1230px;margin:auto}
+.sidebar{border-inline-end:1px solid var(--home-line);padding:30px 18px;font-size:.88rem}
+.sidebar>a,.pager a{display:flex;align-items:center;gap:8px;min-height:44px;color:#a93513}
+.sidebar h2{font-weight:650;margin:12px 0}
+.sidebar details{border-top:1px solid var(--home-line);padding:10px 0}
+.sidebar summary{cursor:pointer;padding:7px 0}
+.sidebar li a{display:block;padding:9px 0 9px 16px}
+.sidebar a[aria-current]{color:#a93513;font-weight:650}
+.article{min-width:0;padding:32px clamp(16px,4vw,48px)}
+.article h1,.content h2{font-family:var(--vertex-playfair),Georgia,serif}
+.article h1{font-size:clamp(2rem,4vw,3.55rem);line-height:1.15;margin:12px 0}
+.crumb{color:var(--home-muted);font-size:.9rem;margin-bottom:14px}
+.label{display:inline-block;background:#fbede4;color:#a93513;border-radius:4px;padding:4px 8px;font-size:.76rem;text-transform:uppercase}
+.player,.unavailable{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#1f201f}
+.unavailable{display:grid;place-items:center;color:#fff;padding:1rem}
+.content{padding:24px 0}
+.content h2{font-size:1.35rem;border-bottom:1px solid var(--home-line);padding-bottom:10px;margin-bottom:12px}
+.content h3{font-weight:650;margin:16px 0 8px}
+.notes p,.notes ul,.notes ol{margin:0 0 12px;color:#484747}
+.notes ul,.notes ol{padding-inline-start:24px}
+.notes ul{list-style:disc}
+.notes ol{list-style:decimal}
+.notes a,.resources a{color:#a93513;text-decoration:underline}
+.points li{display:flex;gap:10px;align-items:baseline;margin:8px 0}
+.points svg{flex:none;color:#a93513}
+.tip,.resources li{background:#fcf1e9;border:1px solid #f4e3d8;border-radius:8px;padding:12px;margin:10px 0}
+.tip h3{margin-top:0}
+.pager{display:flex;gap:14px;justify-content:space-between;border-top:1px solid var(--home-line)}
+.pager a:last-child:not(:first-child){margin-inline-start:auto}
+@media(max-width:720px){
+  .main{display:flex;flex-direction:column}
+  .article{order:-1}
+  .sidebar{border:0;border-top:1px solid var(--home-line)}
+}

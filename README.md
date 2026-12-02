@@ -46,6 +46,8 @@ The Next.js app runs at the repository root. The standalone Studio is the `studi
 
 Web Server Components can import `getCatalog`, `getPopularCourses`, `getCategories`, `getCategory`, `getCourse`, `getLesson`, `getInstructors`, and `getInstructor` from `sanity/lib/content.ts`. `getLesson(lessonSlug, courseSlug)` disambiguates a shared lesson; a standalone lesson has no course or module context. The readers do not access drafts or write data.
 
+The home catalog reads published courses from Sanity on the server. It shows the authored cover and module count, and shows total duration only when all referenced lessons have a published duration. The homepage search filters the displayed catalog by title, summary, or level; it does not search lesson videos. If the dataset has no published courses, the catalog shows an empty state instead of sample cards.
+
 These readers cache published responses on the Next.js server. Reads become eligible for time-based revalidation after 60 seconds and carry `vertex:content` plus relevant type tags (`vertex:course`, `vertex:lesson`, `vertex:instructor`, `vertex:category`). No webhook or browser-side Sanity read is configured.
 
 For a confirmed deployment target, sign in with `npm exec -w studio -- sanity login`, run `npm run deploy -w studio` to deploy the Studio application, then run `npm exec -w studio -- sanity schemas deploy`. Set the Studio deployment and web runtime variables in their respective environments.

@@ -17,9 +17,10 @@ const data = [
   { _id: "another-teacher", _type: "instructor", name: "Grace", slug: slug("grace") },
   { _id: "web", _type: "category", title: "Web", slug: slug("web") },
   { _id: "ops", _type: "category", title: "Ops", slug: slug("ops") },
-  { _id: "one", _type: "lesson", title: "Alpha", slug: slug("alpha") },
-  { _id: "two", _type: "lesson", title: "Zulu", slug: slug("zulu") },
-  { _id: "three", _type: "lesson", title: "Beta", slug: slug("beta") },
+  { _id: "one", _type: "lesson", title: "Alpha", slug: slug("alpha"), durationSeconds: 180 },
+  { _id: "two", _type: "lesson", title: "Zulu", slug: slug("zulu"), durationSeconds: 120 },
+  { _id: "three", _type: "lesson", title: "Beta", slug: slug("beta"), durationSeconds: 60 },
+  { _id: "incomplete", _type: "lesson", title: "Incomplete", slug: slug("incomplete") },
   { _id: "orphan", _type: "lesson", title: "Unassigned", slug: slug("unassigned") },
   {
     _id: "main",
@@ -41,7 +42,7 @@ const data = [
     slug: slug("b-other"),
     instructor: ref("teacher"),
     category: ref("ops"),
-    modules: [{ _key: "shared", title: "Shared", lessons: [ref("one")] }],
+    modules: [{ _key: "shared", title: "Shared", lessons: [ref("one"), ref("incomplete"), ref("missing")] }],
   },
 ];
 
@@ -69,7 +70,12 @@ test("catalog filters by category and empty lists return no matches", async () =
   const [course] = await getCatalog("web");
   assert.equal(course.slug, "a-main");
   assert.equal(course.lessonCount, 3);
+  assert.equal(course.moduleCount, 2);
+  assert.equal(course.totalDurationSeconds, 360);
   assert.equal(course.instructor.slug, "ada");
+  const [partial] = await getCatalog("ops");
+  assert.equal(partial.moduleCount, 1);
+  assert.equal(partial.totalDurationSeconds, null);
   assert.deepEqual(await getCatalog("missing"), []);
 });
 
@@ -115,7 +121,7 @@ test("published reads opt into the Next cache and tag all referenced content typ
   ]);
 
   for (const [query, types] of [
-    [CATALOG_QUERY, ["course", "category", "instructor"]],
+    [CATALOG_QUERY, ["course", "category", "instructor", "lesson"]],
     [CATEGORIES_QUERY, ["category"]],
     [CATEGORY_QUERY, ["category"]],
     [COURSE_QUERY, ["course", "lesson", "instructor", "category"]],

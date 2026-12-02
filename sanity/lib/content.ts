@@ -16,7 +16,7 @@ export function getCatalog(categorySlug: string | null = null) {
   return sanityFetch({
     query: CATALOG_QUERY,
     params: { categorySlug },
-    types: ["course", "category", "instructor"],
+    types: ["course", "category", "instructor", "lesson"],
   });
 }
 

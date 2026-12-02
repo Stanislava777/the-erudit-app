@@ -12,7 +12,14 @@ export const CATALOG_QUERY = defineQuery(`
   *[_type == "course" && ($categorySlug == null || category->slug.current == $categorySlug)]
     | order(title asc, _id asc) {
     ${courseSummary},
-    ${instructorSummary}
+    ${instructorSummary},
+    "moduleCount": coalesce(count(modules), 0),
+    "totalDurationSeconds": {
+      "durations": (modules[].lessons[]->durationSeconds)[@ > 0],
+      "references": count(modules[].lessons[]._ref)
+    }{
+      "total": select(references > 0 && count(durations) == references => math::sum(durations))
+    }.total
   }
 `);
 

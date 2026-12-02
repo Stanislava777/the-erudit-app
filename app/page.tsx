@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Star } from "lucide-react";
 import { Suspense } from "react";
 import { HomeHeader } from "@/components/home/home-header";
+import { getHomeCatalog } from "@/components/home/home-catalog";
 import { HomeLibrary } from "@/components/home/home-library";
 import { Button } from "@/components/ui/button";
 import styles from "./home.module.css";
@@ -35,7 +36,7 @@ export default function Home() {
     <div className={styles.frame}>
       <HomeHeader authControls={<HomeAuthControls/>}/>
       <main>
-        <HomeLibrary/>
+        <HomeLibrary catalog={getHomeCatalog()}/>
       </main>
       <footer className={styles.footer}>
         <div className={styles.note}><Star size={23} strokeWidth={1.6} aria-hidden="true"/><p>New courses and lessons added every week.</p></div>

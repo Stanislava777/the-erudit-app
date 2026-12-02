@@ -330,7 +330,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../sanity/lib/queries.ts
 // Variable: CATALOG_QUERY
-// Query: *[_type == "course" && ($categorySlug == null || category->slug.current == $categorySlug)]    | order(title asc, _id asc) {      _id, title, "slug": slug.current, summary, coverImage, level, price, popular, studentCount,  "category": category->{_id, title, "slug": slug.current},  "lessonCount": coalesce(count(modules[].lessons[]._ref), 0),    "instructor": instructor->{_id, name, "slug": slug.current, photo, expertise}  }
+// Query: *[_type == "course" && ($categorySlug == null || category->slug.current == $categorySlug)]    | order(title asc, _id asc) {      _id, title, "slug": slug.current, summary, coverImage, level, price, popular, studentCount,  "category": category->{_id, title, "slug": slug.current},  "lessonCount": coalesce(count(modules[].lessons[]._ref), 0),    "instructor": instructor->{_id, name, "slug": slug.current, photo, expertise},    "moduleCount": coalesce(count(modules), 0),    "totalDurationSeconds": {      "durations": (modules[].lessons[]->durationSeconds)[@ > 0],      "references": count(modules[].lessons[]._ref)    }{      "total": select(references > 0 && count(durations) == references => math::sum(durations))    }.total  }
 export type CATALOG_QUERY_RESULT = Array<{
   _id: string;
   title: string;
@@ -368,6 +368,8 @@ export type CATALOG_QUERY_RESULT = Array<{
     };
     expertise: Array<string>;
   };
+  moduleCount: number;
+  totalDurationSeconds: number;
 }>;
 
 // Source: ../sanity/lib/queries.ts
@@ -628,7 +630,7 @@ export type INSTRUCTOR_QUERY_RESULT = {
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    '\n  *[_type == "course" && ($categorySlug == null || category->slug.current == $categorySlug)]\n    | order(title asc, _id asc) {\n    \n  _id, title, "slug": slug.current, summary, coverImage, level, price, popular, studentCount,\n  "category": category->{_id, title, "slug": slug.current},\n  "lessonCount": coalesce(count(modules[].lessons[]._ref), 0)\n,\n    "instructor": instructor->{_id, name, "slug": slug.current, photo, expertise}\n  }\n': CATALOG_QUERY_RESULT;
+    '\n  *[_type == "course" && ($categorySlug == null || category->slug.current == $categorySlug)]\n    | order(title asc, _id asc) {\n    \n  _id, title, "slug": slug.current, summary, coverImage, level, price, popular, studentCount,\n  "category": category->{_id, title, "slug": slug.current},\n  "lessonCount": coalesce(count(modules[].lessons[]._ref), 0)\n,\n    "instructor": instructor->{_id, name, "slug": slug.current, photo, expertise},\n    "moduleCount": coalesce(count(modules), 0),\n    "totalDurationSeconds": {\n      "durations": (modules[].lessons[]->durationSeconds)[@ > 0],\n      "references": count(modules[].lessons[]._ref)\n    }{\n      "total": select(references > 0 && count(durations) == references => math::sum(durations))\n    }.total\n  }\n': CATALOG_QUERY_RESULT;
     '\n  *[_type == "category"] | order(title asc, _id asc) {\n    _id, title, "slug": slug.current, description\n  }\n': CATEGORIES_QUERY_RESULT;
     '\n  *[_type == "course" && popular == true] | order(title asc, _id asc) {\n    \n  _id, title, "slug": slug.current, summary, coverImage, level, price, popular, studentCount,\n  "category": category->{_id, title, "slug": slug.current},\n  "lessonCount": coalesce(count(modules[].lessons[]._ref), 0)\n,\n    "instructor": instructor->{_id, name, "slug": slug.current, photo, expertise}\n  }\n': POPULAR_COURSES_QUERY_RESULT;
     '\n  *[_type == "category" && slug.current == $slug][0]{\n    _id, title, "slug": slug.current, description\n  }\n': CATEGORY_QUERY_RESULT;

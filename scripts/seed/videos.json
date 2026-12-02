@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "videos": [
+    {
+      "id": "Sklc_fQBmcs",
+      "watchUrl": "https://www.youtube.com/watch?v=Sklc_fQBmcs",
+      "embedUrl": "https://www.youtube.com/embed/Sklc_fQBmcs",
+      "title": "Next.js in 100 Seconds // Plus Full Beginner's Tutorial",
+      "channel": "Fireship",
+      "durationSeconds": 712
+    },
+    {
+      "id": "wm5gMKuwSYk",
+      "watchUrl": "https://www.youtube.com/watch?v=wm5gMKuwSYk",
+      "embedUrl": "https://www.youtube.com/embed/wm5gMKuwSYk",
+      "title": "Next.js Full Course 2024 | Build and Deploy a Full Stack App Using the Official React Framework",
+      "channel": "JavaScript Mastery",
+      "durationSeconds": 12389
+    },
+    {
+      "id": "3c-iBn73dDE",
+      "watchUrl": "https://www.youtube.com/watch?v=3c-iBn73dDE",
+      "embedUrl": "https://www.youtube.com/embed/3c-iBn73dDE",
+      "title": "Docker Tutorial for Beginners [FULL COURSE in 3 Hours]",
+      "channel": "TechWorld with Nana",
+      "durationSeconds": 9975
+    },
+    {
+      "id": "DM65_JyGxCo",
+      "watchUrl": "https://www.youtube.com/watch?v=DM65_JyGxCo",
+      "embedUrl": "https://www.youtube.com/embed/DM65_JyGxCo",
+      "title": "Docker Compose will BLOW your MIND!! (a tutorial)",
+      "channel": "NetworkChuck",
+      "durationSeconds": 985
+    },
+    {
+      "id": "ahCwqrYpIuM",
+      "watchUrl": "https://www.youtube.com/watch?v=ahCwqrYpIuM",
+      "embedUrl": "https://www.youtube.com/embed/ahCwqrYpIuM",
+      "title": "TypeScript - The Basics",
+      "channel": "Fireship",
+      "durationSeconds": 721
+    },
+    {
+      "id": "30LWjhZzg50",
+      "watchUrl": "https://www.youtube.com/watch?v=30LWjhZzg50",
+      "embedUrl": "https://www.youtube.com/embed/30LWjhZzg50",
+      "title": "Learn TypeScript – Full Tutorial",
+      "channel": "freeCodeCamp.org",
+      "durationSeconds": 17185
+    },
+    {
+      "id": "9Os0o3wzS_I",
+      "watchUrl": "https://www.youtube.com/watch?v=9Os0o3wzS_I",
+      "embedUrl": "https://www.youtube.com/embed/9Os0o3wzS_I",
+      "title": "Python Tutorial for Beginners 8: Functions",
+      "channel": "Corey Schafer",
+      "durationSeconds": 1307
+    },
+    {
+      "id": "6tNS--WetLI",
+      "watchUrl": "https://www.youtube.com/watch?v=6tNS--WetLI",
+      "embedUrl": "https://www.youtube.com/embed/6tNS--WetLI",
+      "title": "Python Tutorial: Unit Testing Your Code with the unittest Module",
+      "channel": "Corey Schafer",
+      "durationSeconds": 2352
+    },
+    {
+      "id": "SqcY0GlETPk",
+      "watchUrl": "https://www.youtube.com/watch?v=SqcY0GlETPk",
+      "embedUrl": "https://www.youtube.com/embed/SqcY0GlETPk",
+      "title": "React Tutorial for Beginners",
+      "channel": "Programming with Mosh",
+      "durationSeconds": 4804
+    },
+    {
+      "id": "O6P86uwfdR0",
+      "watchUrl": "https://www.youtube.com/watch?v=O6P86uwfdR0",
+      "embedUrl": "https://www.youtube.com/embed/O6P86uwfdR0",
+      "title": "Learn useState In 15 Minutes - React Hooks Explained",
+      "channel": "Web Dev Simplified",
+      "durationSeconds": 945
+    },
+    {
+      "id": "LXwfzIRD-Ds",
+      "watchUrl": "https://www.youtube.com/watch?v=LXwfzIRD-Ds",
+      "embedUrl": "https://www.youtube.com/embed/LXwfzIRD-Ds",
+      "title": "SQL Basics Tutorial For Beginners | Group By + Order By Statements | 4/4",
+      "channel": "Alex The Analyst",
+      "durationSeconds": 488
+    },
+    {
+      "id": "9URM1_2S0ho",
+      "watchUrl": "https://www.youtube.com/watch?v=9URM1_2S0ho",
+      "embedUrl": "https://www.youtube.com/embed/9URM1_2S0ho",
+      "title": "Intermediate SQL Tutorial | Inner/Outer Joins | Use Cases",
+      "channel": "Alex The Analyst",
+      "durationSeconds": 952
+    },
+    {
+      "id": "RGOj5yH7evk",
+      "watchUrl": "https://www.youtube.com/watch?v=RGOj5yH7evk",
+      "embedUrl": "https://www.youtube.com/embed/RGOj5yH7evk",
+      "title": "Git and GitHub for Beginners - Crash Course",
+      "channel": "freeCodeCamp.org",
+      "durationSeconds": 4110
+    },
+    {
+      "id": "3rxZNlxD9_E",
+      "watchUrl": "https://www.youtube.com/watch?v=3rxZNlxD9_E",
+      "embedUrl": "https://www.youtube.com/embed/3rxZNlxD9_E",
+      "title": "Git Branches: The ONLY Tutorial You Need",
+      "channel": "Roger Perkin | Network Automation Consultant",
+      "durationSeconds": 515
+    },
+    {
+      "id": "-MTSQjw5DrM",
+      "watchUrl": "https://www.youtube.com/watch?v=-MTSQjw5DrM",
+      "embedUrl": "https://www.youtube.com/embed/-MTSQjw5DrM",
+      "title": "RESTful APIs in 100 Seconds // Build an API from Scratch with Node.js Express",
+      "channel": "Fireship",
+      "durationSeconds": 679
+    },
+    {
+      "id": "82Ty3QUpCOU",
+      "watchUrl": "https://www.youtube.com/watch?v=82Ty3QUpCOU",
+      "embedUrl": "https://www.youtube.com/embed/82Ty3QUpCOU",
+      "title": "How to handle POST requests with Pydantic Models in FastAPI",
+      "channel": "ProgrammingKnowledge",
+      "durationSeconds": 372
+    },
+    {
+      "id": "zjkBMFhNj_g",
+      "watchUrl": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+      "embedUrl": "https://www.youtube.com/embed/zjkBMFhNj_g",
+      "title": "[1hr Talk] Intro to Large Language Models",
+      "channel": "Andrej Karpathy",
+      "durationSeconds": 3588
+    },
+    {
+      "id": "T-D1OfcDW1M",
+      "watchUrl": "https://www.youtube.com/watch?v=T-D1OfcDW1M",
+      "embedUrl": "https://www.youtube.com/embed/T-D1OfcDW1M",
+      "title": "What is Retrieval-Augmented Generation (RAG)?",
+      "channel": "IBM Technology",
+      "durationSeconds": 395
+    },
+    {
+      "id": "fSytzGwwBVw",
+      "watchUrl": "https://www.youtube.com/watch?v=fSytzGwwBVw",
+      "embedUrl": "https://www.youtube.com/embed/fSytzGwwBVw",
+      "title": "Machine Learning Fundamentals: Cross Validation",
+      "channel": "StatQuest with Josh Starmer",
+      "durationSeconds": 364
+    },
+    {
+      "id": "Kdsp6soqA7o",
+      "watchUrl": "https://www.youtube.com/watch?v=Kdsp6soqA7o",
+      "embedUrl": "https://www.youtube.com/embed/Kdsp6soqA7o",
+      "title": "Machine Learning Fundamentals: The Confusion Matrix",
+      "channel": "StatQuest with Josh Starmer",
+      "durationSeconds": 432
+    }
+  ]
+}

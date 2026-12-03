@@ -22,6 +22,7 @@ export async function getHomeCatalog(): Promise<HomeCatalog> {
     return {
       courses: courses.map((course) => ({
         id: course._id,
+        href: course.slug ? `/courses/${encodeURIComponent(course.slug)}` : null,
         title: course.title,
         description: course.summary,
         level: course.level.charAt(0).toUpperCase() + course.level.slice(1),

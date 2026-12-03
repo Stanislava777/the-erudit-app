@@ -32,7 +32,7 @@ async function Lesson({ params, searchParams }: Props) {
 
   return <main className={styles.main}>
     <aside className={styles.sidebar} aria-label="Course curriculum">
-      <Link href="/#courses"><ArrowLeft size={17} aria-hidden="true"/> All courses</Link>
+      <Link href="/courses"><ArrowLeft size={17} aria-hidden="true"/> All courses</Link>
       <h2>{course.title}</h2>
       {course.modules.map(module => <details key={module._key} open={module.moduleNumber === position.moduleNumber}>
         <summary>{module.moduleNumber}. {module.title}</summary>
@@ -42,7 +42,7 @@ async function Lesson({ params, searchParams }: Props) {
       </details>)}
     </aside>
     <article className={styles.article}>
-      <p className={styles.crumb}>{course.title} / {position.title}</p>
+      <p className={styles.crumb}><Link className="hover:underline" href={`/courses/${encodeURIComponent(courseSlug)}`}>{course.title}</Link> / {position.title}</p>
       <span className={styles.label}>Lesson {position.moduleNumber}.{position.lessonNumber}</span>
       <h1>{lesson.title}</h1>
       {lesson.durationSeconds !== null && <p className={styles.crumb}>Duration: {formatSeconds(lesson.durationSeconds)}</p>}

@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { Suspense, use } from "react";
 import { SearchForm } from "@/components/search/search-form";
 import { CoursePreview } from "./course-preview";
@@ -27,13 +28,13 @@ export function HomeLibrary({ catalog }: { catalog: Catalog }) {
       <p className={styles.eyebrow}>Intelligent Learning</p>
       <h1 id="home-title">Search your learning<br className={styles.desktopBreak}/> in plain English.</h1>
       <p className={styles.intro}>Browse the Vertex course catalog or find the lesson or video moment that teaches your topic.</p>
-      <a className={styles.explore} href="#courses">Explore Courses <ArrowRight size={24} strokeWidth={1.75} aria-hidden="true"/></a>
+      <Link className={styles.explore} href="/courses">Explore Courses <ArrowRight size={24} strokeWidth={1.75} aria-hidden="true"/></Link>
       <SearchForm/>
     </section>
     <section id="courses" className={styles.catalog} aria-labelledby="courses-title">
       <div className={styles.catalogHeader}>
         <h2 id="courses-title">All Courses</h2>
-        <a href="#courses">View all courses <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true"/></a>
+        <Link href="/courses">View all courses <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true"/></Link>
       </div>
       <Suspense fallback={<p role="status" className={styles.empty}>Loading courses…</p>}>
         <CatalogResults catalog={catalog}/>

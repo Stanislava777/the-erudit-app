@@ -9,7 +9,7 @@ const notices = {
   notifications: "No notifications in this preview.",
 } as const;
 
-export function HomeHeader({ authControls, catalogHref = "/#courses" }: { authControls: ReactNode; catalogHref?: string }) {
+export function HomeHeader({ authControls }: { authControls: ReactNode }) {
   const [open, setOpen] = useState<keyof typeof notices | null>(null);
   const toggle = (item: keyof typeof notices) => setOpen(previous => previous === item ? null : item);
 
@@ -19,7 +19,7 @@ export function HomeHeader({ authControls, catalogHref = "/#courses" }: { authCo
     }}>
       <Navbar
         variant="site"
-        links={[{ href: catalogHref, label: "Courses" }]}
+        links={[{ href: "/courses", label: "Courses" }]}
         navigationEnd={
           <li><button type="button" className="min-h-11 cursor-pointer font-medium hover:text-primary-700" aria-expanded={open === "learning"} aria-controls="home-header-notice" onClick={() => toggle("learning")}>My Learning</button></li>
         }

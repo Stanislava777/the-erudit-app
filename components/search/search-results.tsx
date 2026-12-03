@@ -112,7 +112,7 @@ export function SearchResults({ query, invalid }: { query: string; invalid: bool
       <Search aria-hidden="true"/>
       <div><p>{done && !results?.length ? "No lessons or video moments matched." : "Can’t find what you’re looking for?"}</p>
         <small>Try different keywords or browse our full course catalog.</small></div>
-      <Link href="/#courses">Browse all courses <ArrowRight size={17} aria-hidden="true"/></Link>
+      <Link href="/courses">Browse all courses <ArrowRight size={17} aria-hidden="true"/></Link>
     </div>
   </main>;
 }
